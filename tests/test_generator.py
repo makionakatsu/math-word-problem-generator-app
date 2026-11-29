@@ -5,16 +5,18 @@ generator.py の機能を検証するためのユニットテスト
 """
 
 import pytest
-from backend.generator import (
-    generate_problems,
+from backend.generator import generate_problems
+from backend.number_generator import (
     generate_number,
     generate_fraction,
     generate_price,
     get_items_for_grade,
+)
+from backend.hint_generator import (
     identify_problem_type,
     generate_light_hints,
     generate_core_hints,
-    generate_solution_hints
+    generate_solution_hints,
 )
 from backend.curriculum_map import get_problem_count_for_grade
 
@@ -262,7 +264,7 @@ class TestEdgeCases:
         
         # 最大値
         problems = generate_problems(12, 5)
-        assert len(problems) == 1  # 高校生は1問
+        assert len(problems) == 3  # 高校生は3問
     
     def test_boundary_difficulties(self):
         """境界値の難易度テスト"""
